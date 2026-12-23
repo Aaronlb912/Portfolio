@@ -1,33 +1,22 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { data } from "../../data/data.js";
 import CaseStudyCard from "../../components/classic/CaseStudyCard.jsx";
+import { useTitle } from "./hooks.js";
 
 const CaseStudiesPage = () => {
+  useTitle("Case studies - Aaron Bryant");
+
   return (
-    <section className="px-6 py-12 sm:px-8 md:py-20">
+    <section className="px-6 pb-20 pt-10 sm:px-8 md:pt-16">
       <div className="mx-auto max-w-6xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">
-          Portfolio
+        <h1 className="text-5xl sm:text-6xl">Case studies</h1>
+        <p className="mt-5 max-w-2xl text-xl">
+          My own apps, and work for clients and employers.
         </p>
-        <h1 className="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">
-          Case studies
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-muted)]">
-          Selected projects across civic tech, SaaS, and enterprise, with
-          screenshots, highlights, and live links where available.
-        </p>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((project, index) => (
-            <CaseStudyCard key={project.id} project={project} index={index} />
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {data.map((project) => (
+            <CaseStudyCard key={project.id} project={project} heading="h2" />
           ))}
-        </div>
-
-        <div className="mt-12">
-          <Link to="/" className="classic-link text-sm">
-            ← Back home
-          </Link>
         </div>
       </div>
     </section>
